@@ -58,7 +58,7 @@ Separately, a set of Claude Code skills for the parts of engineering that reward
 | [**theory-forge**](https://github.com/tercel/theory-forge) | Academic rigor auditing — citation truth, falsifiability, Toulmin argument structure, scope discipline, counter-argument engagement |
 | [**research-forge**](https://github.com/tercel/research-forge) | Technical and business due diligence on open-source projects and products |
 | [**prompt-coach**](https://github.com/tercel/prompt-coach) | Real-time prompt and target-language coaching, as a `UserPromptSubmit` hook |
-| [**agent-skill-bundler**](https://github.com/tercel/agent-skill-bundler) | Port Claude Code skills to other agent platforms |
+| [**agent-skill-bundler**](https://github.com/tercel/agent-skill-bundler) | Port Claude Code skills to other harness tools |
 | [**tercel-claude-plugins**](https://github.com/tercel/tercel-claude-plugins) | The marketplace that ships them |
 
 ---
