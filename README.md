@@ -2,15 +2,15 @@
 
 # Tercel
 
-**Governed capability standards for agent-callable software · schema-enforced modules · protocol-neutral execution boundaries**
+**Define once. Govern every call. Zero-I/O, protocol-neutral governance microkernel for code & AI agents. One contract → Code, CLI, MCP, A2A. (Py · TS · Rust)**
 
 I work on the boundary where an agent stops reasoning and starts *causing things to happen*.
 
-> **MCP tells an agent what it can call. [apcore](https://github.com/aiperceivable/apcore) decides whether this call — with these arguments, in this environment, by this identity — should happen at all, and leaves evidence that it did.**
+> **MCP tells an agent what it can call. [apcore](https://github.com/apstack/apcore) decides whether this call — with these arguments, in this environment, by this identity — should happen at all, and leaves evidence that it did.**
 
 Most of the agent-tooling stack today is a discovery problem solved twice and an authorization problem solved zero times. A tool schema tells a model how to format a call. It says nothing about who may make it, what it may touch, whether a human must approve it first, or what record survives afterwards. Those questions do not belong in the model's reasoning loop — they belong at the execution boundary, enforced identically no matter which protocol carried the request.
 
-That is the position [**apcore**](https://github.com/aiperceivable/apcore) takes:
+That is the position [**apcore**](https://github.com/apstack/apcore) takes:
 
 ```text
                   ┌──────────────────────────────────────────┐
@@ -42,36 +42,10 @@ Define a governed capability once. Expose it through any surface. The guarantees
 
 ## The ecosystem
 
-Everything below lives under [**@aiperceivable**](https://github.com/aiperceivable).
+Everything below lives under [**@apstack**](https://github.com/apstack).
 
-**Core standard** — a protocol specification with three independent implementations, held together by cross-language conformance fixtures rather than by a shared codebase. [Full documentation →](https://apcore.aiperceivable.com/)
+**Core standard** — a protocol specification with three independent implementations, held together by cross-language conformance fixtures rather than by a shared codebase. [Full documentation →](https://apcore.apstack.org/)
 
-| | Repository | Install |
-|---|---|---|
-| Specification | [apcore](https://github.com/aiperceivable/apcore) | — |
-| Python | [apcore-python](https://github.com/aiperceivable/apcore-python) | `pip install apcore` |
-| TypeScript | [apcore-typescript](https://github.com/aiperceivable/apcore-typescript) | `npm install apcore-js` |
-| Rust | [apcore-rust](https://github.com/aiperceivable/apcore-rust) | `cargo add apcore` |
-
-**Surface adapters** — the same module, projected onto a different protocol. Each is specified once and implemented three times, with a shared conformance suite pinning the behavior that must match.
-
-| Surface | Spec | Python | TypeScript | Rust |
-|---|---|---|---|---|
-| Model Context Protocol | [apcore-mcp](https://github.com/aiperceivable/apcore-mcp) | [py](https://github.com/aiperceivable/apcore-mcp-python) | [ts](https://github.com/aiperceivable/apcore-mcp-typescript) | [rs](https://github.com/aiperceivable/apcore-mcp-rust) |
-| Agent2Agent | [apcore-a2a](https://github.com/aiperceivable/apcore-a2a) | [py](https://github.com/aiperceivable/apcore-a2a-python) | [ts](https://github.com/aiperceivable/apcore-a2a-typescript) | [rs](https://github.com/aiperceivable/apcore-a2a-rust) |
-| Command line | [apcore-cli](https://github.com/aiperceivable/apcore-cli) | [py](https://github.com/aiperceivable/apcore-cli-python) | [ts](https://github.com/aiperceivable/apcore-cli-typescript) | [rs](https://github.com/aiperceivable/apcore-cli-rust) |
-
-**Meeting code where it already is** — integrations that scan an existing codebase and expose what is already there, rather than asking anyone to rewrite it.
-
-[fastapi-apcore](https://github.com/aiperceivable/fastapi-apcore) · [django-apcore](https://github.com/aiperceivable/django-apcore) · [flask-apcore](https://github.com/aiperceivable/flask-apcore) · [nestjs-apcore](https://github.com/aiperceivable/nestjs-apcore) · [hono-apcore](https://github.com/aiperceivable/hono-apcore) · [axum-apcore](https://github.com/aiperceivable/axum-apcore) · [tiptap-apcore](https://github.com/aiperceivable/tiptap-apcore)
-
-And in the other direction — [**pydantic-ai-apcore**](https://github.com/aiperceivable/pydantic-ai-apcore) hands governed modules to a [pydantic-ai](https://ai.pydantic.dev/) agent as a toolset, and registers the tools that agent already has as apcore modules, so they arrive over MCP, CLI, or A2A carrying the same ACL, approval, and audit semantics as any other.
-
-And for the code that has no framework at all — [**apexe**](https://github.com/aiperceivable/apexe) wraps an existing CLI binary into a governed module by scanning its help output, so a forty-year-old tool arrives at an agent with the same ACL and approval semantics as a hand-written one.
-
-**Orchestration** — [apflow](https://github.com/aiperceivable/apflow), distributed task orchestration where every capability in the graph is itself an apcore module.
-
----
 
 ## Developer tooling
 
@@ -91,6 +65,6 @@ Separately, a set of Claude Code skills for the parts of engineering that reward
 
 ## Elsewhere
 
-[aiperceivable.com](https://aiperceivable.com/) · [@tercelyi](https://x.com/tercelyi) · [LinkedIn](https://www.linkedin.com/in/tercel-yi)
+[apstack.com](https://apstack.com/) · [@tercelyi](https://x.com/tercelyi) · [LinkedIn](https://www.linkedin.com/in/tercel-yi)
 
 Issues and design discussions are welcome on any repository above — particularly the hard parts: authorization semantics, cross-language conformance, and what an agent is entitled to assume when a call comes back denied.
